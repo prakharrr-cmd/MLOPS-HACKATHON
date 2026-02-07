@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+nltk
+dvc
+dvclive
+mlflow
+nvidia-ml-py
