@@ -1,0 +1,40 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/student_data.csv
+      hash: md5
+      md5: 83dc97a218a3055f51cfca1e76b29036
+      size: 41983
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 8b00d6f41e8d87ff8229afed7418b736
+      size: 334
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/student_data.csv
+      hash: md5
+      md5: 83dc97a218a3055f51cfca1e76b29036
+      size: 41983
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: c9355a0d0a200e1df992b8974ea6c832
+      size: 520
+    outs:
+    - path: data/processed/processed.csv
+      hash: md5
+      md5: 5e902a0c3a726bb1de20fc93d74fc48b
+      size: 72223
+  features:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/processed.csv
+      hash: md5
+      md5: 5e902a0c3a726bb1de20fc93d74fc48b
+      size: 72223
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: c181fca492ce8e043556f03b25215cac
+      size: 343
